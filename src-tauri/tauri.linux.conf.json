@@ -1,0 +1,5 @@
+{
+  "app": {
+    "windows": [{"label": "main", "title": "HopKit · Network Toolkit", "width": 1220, "height": 640, "minWidth": 960, "minHeight": 480}]
+  }
+}

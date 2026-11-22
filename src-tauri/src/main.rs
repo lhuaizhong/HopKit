@@ -711,7 +711,8 @@ fn app_info() -> Value {
         std::env::consts::OS
     };
     let arch = match std::env::consts::ARCH {
-        "aarch64" => "Apple Silicon",
+        "aarch64" if cfg!(target_os = "macos") => "Apple Silicon",
+        "aarch64" => "ARM64",
         "x86_64" => "x64",
         other => other,
     };

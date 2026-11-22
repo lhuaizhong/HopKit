@@ -121,7 +121,7 @@ hk --help
 
 默认 `text` 格式显示简洁结果和汇总。`--format json` 输出最终结果，`--format jsonl` 逐行输出事件，`--lang zh-CN` 使用中文输出。持续任务可按 Ctrl+C 停止。通过 `hk <命令> --help` 查看参数，或用 `hk doctor` 检查本机运行环境。更多示例和输出说明见[使用指南](docs/usage.zh-CN.md)。
 
-Linux 用户可通过 `cargo build --release -p hopkit-cli --locked` 从源码构建 CLI，再运行 `./target/release/hopkit-cli`。IPv4/IPv6 Ping 和 Traceroute 使用内核 ICMP 数据报套接字，权限由 `net.ipv4.ping_group_range` 控制。Linux 暂不支持本机网络概览和路由查询。RC.1 发布包面向 Windows 和 macOS。
+Linux 用户可从源码构建 GUI 和 CLI。IPv4/IPv6 Ping 和 Traceroute 使用内核 ICMP 数据报套接字，权限由 `net.ipv4.ping_group_range` 控制。Linux 暂不支持本机网络概览和路由查询。RC.1 发布包面向 Windows 和 macOS。
 
 ## 使用须知
 
@@ -138,6 +138,10 @@ Linux 用户可通过 `cargo build --release -p hopkit-cli --locked` 从源码�
 ## 从源码构建
 
 使用 **Node 24**（见 [`.nvmrc`](.nvmrc)）和 **Rust 1.96.0**（见 [`rust-toolchain.toml`](rust-toolchain.toml)）。桌面构建另需 Windows 的 Visual Studio 2022 Build Tools，或 macOS 的 Xcode Command Line Tools。请保留两份依赖锁文件。
+
+在 64 位 Raspberry Pi OS（Debian Bookworm）上，运行 `sudo apt install build-essential pkg-config libdbus-1-dev libgtk-3-dev libssl-dev libwebkit2gtk-4.1-dev` 安装桌面构建依赖。下方的桌面构建命令生成 `target/release/HopKit`。
+
+如果在 Raspberry Pi 的 Wayland 桌面上出现花屏，运行 `WEBKIT_DMABUF_RENDERER_FORCE_SHM=1 ./target/release/HopKit`，使用共享内存缓冲区启动。
 
 ```sh
 git clone https://github.com/lhuaizhong/HopKit.git

@@ -121,7 +121,7 @@ hk --help
 
 The default `text` format shows concise results and a summary. Use `--format json` for final results, `--format jsonl` for event streams, and `--lang zh-CN` for Chinese output. Stop continuous tasks with Ctrl+C. Run `hk <command> --help` for parameters or `hk doctor` to check the local environment. See the [user guide](docs/usage.md) for examples and output details.
 
-Linux users can build the CLI from source with `cargo build --release -p hopkit-cli --locked` and run `./target/release/hopkit-cli`. IPv4/IPv6 Ping and Traceroute use kernel ICMP datagram sockets and depend on `net.ipv4.ping_group_range`. Local network overview and route queries are unavailable on Linux. RC.1 packages target Windows and macOS.
+Linux users can build the GUI and CLI from source. IPv4/IPv6 Ping and Traceroute use kernel ICMP datagram sockets and depend on `net.ipv4.ping_group_range`. Local network overview and route queries are unavailable on Linux. RC.1 packages target Windows and macOS.
 
 ## Usage notes
 
@@ -138,6 +138,10 @@ See the [user guide](docs/usage.md) for result interpretation, exit codes, sourc
 ## Build from source
 
 Use **Node 24** (see [`.nvmrc`](.nvmrc)) and **Rust 1.96.0** (see [`rust-toolchain.toml`](rust-toolchain.toml)). Desktop builds also require Visual Studio 2022 Build Tools on Windows or Xcode Command Line Tools on macOS. Keep both dependency lockfiles.
+
+On 64-bit Raspberry Pi OS (Debian Bookworm), install the desktop build dependencies with `sudo apt install build-essential pkg-config libdbus-1-dev libgtk-3-dev libssl-dev libwebkit2gtk-4.1-dev`. The desktop build below produces `target/release/HopKit`.
+
+If the window renders with visual artifacts on the Pi's Wayland desktop, start it with `WEBKIT_DMABUF_RENDERER_FORCE_SHM=1 ./target/release/HopKit` to use shared-memory buffers.
 
 ```sh
 git clone https://github.com/lhuaizhong/HopKit.git
