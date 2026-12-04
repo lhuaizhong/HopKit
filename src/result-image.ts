@@ -29,7 +29,7 @@ export async function resultImage(source: HTMLElement, english: boolean): Promis
       copy.replaceWith(text)
     }
   })
-  clone.querySelectorAll('[data-sensitive],.wormhole-controls,.task-panel,.result-tools,.raw-result,.check-handoff,.dhcp-handoff,.request-summary button,.monitor-actions,.monitor-note,[role="alert"]').forEach(node => node.remove())
+  clone.querySelectorAll('[data-sensitive],.wormhole-controls,.response-toggle,.task-panel,.result-tools,.raw-result,.check-handoff,.dhcp-handoff,.request-summary button,.monitor-actions,.monitor-note,[role="alert"]').forEach(node => node.remove())
   clone.querySelectorAll<HTMLElement>('.result-panel').forEach(node => {
     node.style.height = 'auto'; node.style.maxHeight = 'none'
   })
@@ -38,6 +38,10 @@ export async function resultImage(source: HTMLElement, english: boolean): Promis
   })
   clone.querySelectorAll<HTMLElement>('.table-scroll').forEach(node => {
     node.style.height = 'auto'; node.style.maxHeight = 'none'; node.style.overflow = 'visible'
+  })
+  clone.querySelectorAll<HTMLElement>('.compact-responses tbody tr').forEach(row => {
+    row.style.display = 'table-row'
+    row.style.height = 'auto'
   })
   // PMTU/DHCP evidence has a wide live table. Fit all columns into its exported
   // card, including reported MTU, instead of clipping the horizontal viewport.
